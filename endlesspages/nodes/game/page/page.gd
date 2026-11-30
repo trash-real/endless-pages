@@ -3,6 +3,7 @@ extends Node3D
 
 signal taken(page: Page)
 
+@export var _take_audio_event: AudioEvent
 @export_group("References")
 @export var _interactible: InteractibleComponent
 
@@ -20,6 +21,8 @@ func generate(data: PageData = null) -> void:
 
 func take_page() -> void:
 	set_enabled(false)
+	
+	AudioSystem.play_one_shot_at_position(_take_audio_event, self.global_position)
 	
 	taken.emit(self)
 

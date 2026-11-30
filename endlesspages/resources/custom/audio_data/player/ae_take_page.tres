@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AudioEvent" format=3 uid="uid://cgvkcvehyfmaw"]
+
+[ext_resource type="Script" uid="uid://dao4lv6yttocl" path="res://resources/custom/audio_data/audio_event.gd" id="1_f6x1g"]
+[ext_resource type="AudioStream" uid="uid://bnrr6p6au8dyu" path="res://assets/audio/sfx/player/paper_collect.wav" id="2_7dsn3"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5p6xq"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("2_7dsn3")
+
+[resource]
+script = ExtResource("1_f6x1g")
+stream = SubResource("AudioStreamRandomizer_5p6xq")
+metadata/_custom_type_script = "uid://dao4lv6yttocl"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AudioEvent" format=3 uid="uid://d31ss8jjgnj73"]
+
+[ext_resource type="Script" uid="uid://dao4lv6yttocl" path="res://resources/custom/audio_data/audio_event.gd" id="1_4x318"]
+[ext_resource type="AudioStream" uid="uid://b27jyuhgmgacy" path="res://assets/audio/sfx/player/flashlight_click1.wav" id="2_lvkpx"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_lvkpx"]
+random_pitch = 1.0594631
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("2_lvkpx")
+
+[resource]
+script = ExtResource("1_4x318")
+stream = SubResource("AudioStreamRandomizer_lvkpx")
+metadata/_custom_type_script = "uid://dao4lv6yttocl"

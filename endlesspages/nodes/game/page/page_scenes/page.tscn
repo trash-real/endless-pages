@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dt3fruicof2ho" path="res://nodes/game/page/page.gd" id="1_gimor"]
 [ext_resource type="Script" uid="uid://d4l8dgpw3uqe6" path="res://nodes/game/components/interactible_component.gd" id="1_i5mwk"]
 [ext_resource type="Script" uid="uid://c0oky3gy0l1n1" path="res://nodes/game/components/flashlight_attractor_component.gd" id="2_gimor"]
+[ext_resource type="Resource" uid="uid://cgvkcvehyfmaw" path="res://resources/custom/audio_data/player/ae_take_page.tres" id="2_j15wk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gimor"]
 cull_mode = 2
@@ -19,6 +20,7 @@ data = PackedVector3Array(0.19999999, -0.29999998, 0, -0.19999999, -0.29999998, 
 
 [node name="Page" type="Node3D" unique_id=1611791717 node_paths=PackedStringArray("_interactible") groups=["Page"]]
 script = ExtResource("1_gimor")
+_take_audio_event = ExtResource("2_j15wk")
 _interactible = NodePath("InteractibleComponent")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1846484942]

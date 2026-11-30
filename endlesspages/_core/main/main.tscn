@@ -45,7 +45,7 @@ process_mode = 1
 [node name="Player" parent="Level/MapTest1" unique_id=777005718 instance=ExtResource("2_a8nhc")]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1598649772]
-transform = Transform3D(0.9999957, 0.0025698012, -0.0013906708, -0.002573778, 0.9999926, -0.0028653345, 0.001383297, 0.0028689015, 0.99999493, 0, 1.5, 0)
+transform = Transform3D(0.99999183, -0.0029718464, 0.0027388947, 0.0029824649, 0.999988, -0.0038809774, -0.002727328, 0.0038891144, 0.99998873, 0, 1.5, 0)
 top_level = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=924364487]

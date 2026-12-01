@@ -64,39 +64,22 @@ func disable_all_pages() -> void:
 
 
 func refresh_pool() -> void:
-	var all := _all_pages
-	
-	# Get all page locations in pool
-	if settings.total_possible_locations <= 0:
-		for page in all:
-			_pool.push_back(page)
-	
-	for i in range(settings.total_possible_locations):
-		var rand = all.pick_random()
-		_pool.push_back(rand)
-		all.erase(rand)
-		if all.is_empty() and OS.is_debug_build():
-			push_warning("PageManager: List of all pages ran out before pool could fill.")
-			return
+	var candidates := _all_pages.duplicate()
+	candidates.shuffle()
+	var n := candidates.size()
+	if settings.total_possible_locations > 0:
+		n = mini(settings.total_possible_locations, n)
+	_pool = candidates.slice(0, n)
 
 
 func generate() -> void:
-	var pool := _pool
-	
-	if _last_collected:
-		pool.erase(_last_collected)
-	
-	for i in range(settings.max_pages_to_generate):
-		var rand = pool.pick_random()
-		_generated.push_back(rand)
-		pool.erase(rand)
-		
-		rand.generate()
-		rand.taken.connect(_on_page_taken)
-		
-		if pool.is_empty() and OS.is_debug_build():
-			push_warning("PageManager: Page pool ran out before all pages generated.")
-			return
+	var pool := _pool.duplicate()
+	pool.erase(_last_collected)
+	pool.shuffle()
+	for page in pool.slice(0, mini(settings.max_pages_to_generate, pool.size())):
+		_generated.push_back(page)
+		page.generate()
+		page.taken.connect(_on_page_taken)
 
 
 func get_total_collected() -> int:

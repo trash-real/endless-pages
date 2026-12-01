@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://mtpqeynj1nmv" path="res://nodes/game/maps/level_loader.gd" id="1_q4jda"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_a8nhc"]
 [ext_resource type="Script" uid="uid://06py4uw32cvc" path="res://nodes/ui/menus/main_menu/main_menu.gd" id="3_q4jda"]
-[ext_resource type="Script" uid="uid://qexl1lhkw2b6" path="res://nodes/game/page/page_generation/page_generation.gd" id="4_61opr"]
+[ext_resource type="Script" uid="uid://qexl1lhkw2b6" path="res://nodes/game/page/page_manager/page_manager.gd" id="4_61opr"]
 [ext_resource type="Shader" uid="uid://ddfqdbve8eskp" path="res://assets/shaders/fourcolors_screen.gdshader" id="4_weaco"]
 [ext_resource type="Resource" uid="uid://hvtfuifw0w1k" path="res://resources/custom/page_generation_settings/default_page_generation_settings.tres" id="5_w7epw"]
 [ext_resource type="PackedScene" uid="uid://c75lrvjg4mlu7" path="res://nodes/ui/page_collection_canvas/page_collection_canvas_layer.tscn" id="7_idani"]

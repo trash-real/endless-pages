@@ -2,7 +2,8 @@ class_name PlayerAudio
 extends PlayerComponent
 ## Handles all player-related audio.
 
-@export var _flashlight_click_event: AudioEvent
+@export var _flashlight_click_in_event: AudioEvent
+@export var _flashlight_click_out_event: AudioEvent
 @export var _step_event: AudioEvent
 @export var _step_player: AudioStreamPlayer3D
 
@@ -22,11 +23,11 @@ func init() -> void:
 
 
 func _on_light_pressed() -> void:
-	AudioSystem.play_one_shot_at_position(_flashlight_click_event, _player.global_position)
+	AudioSystem.play_one_shot_nondirectional(_flashlight_click_in_event)
 
 
 func _on_light_released() -> void:
-	AudioSystem.play_one_shot_at_position(_flashlight_click_event, _player.global_position)
+	AudioSystem.play_one_shot_nondirectional(_flashlight_click_out_event)
 
 
 func _on_stepped() -> void:

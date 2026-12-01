@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b3cs3rvxe7hjk"]
 
-[ext_resource type="PackedScene" uid="uid://cmfdtq1nrum3s" path="res://nodes/game/maps/map_test_1/map_test_1.tscn" id="1_cv2pg"]
-[ext_resource type="PackedScene" uid="uid://ub6136cfun7q" path="res://nodes/game/player/player.tscn" id="2_a8nhc"]
+[ext_resource type="Script" uid="uid://mtpqeynj1nmv" path="res://nodes/game/maps/level_loader.gd" id="1_q4jda"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_a8nhc"]
+[ext_resource type="Script" uid="uid://06py4uw32cvc" path="res://nodes/ui/menus/main_menu/main_menu.gd" id="3_q4jda"]
 [ext_resource type="Script" uid="uid://qexl1lhkw2b6" path="res://nodes/game/page/page_generation/page_generation.gd" id="4_61opr"]
 [ext_resource type="Shader" uid="uid://ddfqdbve8eskp" path="res://assets/shaders/fourcolors_screen.gdshader" id="4_weaco"]
 [ext_resource type="Resource" uid="uid://hvtfuifw0w1k" path="res://resources/custom/page_generation_settings/default_page_generation_settings.tres" id="5_w7epw"]
@@ -37,15 +37,17 @@ shader_parameter/flicker_intensity = 0.02
 
 [node name="Main" type="Node" unique_id=1822949558]
 
-[node name="Level" type="Node3D" parent="." unique_id=48079991]
+[node name="LevelLoader" type="Node" parent="." unique_id=1355024626]
 process_mode = 1
+script = ExtResource("1_q4jda")
+metadata/_custom_type_script = "uid://mtpqeynj1nmv"
 
-[node name="MapTest1" parent="Level" unique_id=1918921851 instance=ExtResource("1_cv2pg")]
-
-[node name="Player" parent="Level/MapTest1" unique_id=777005718 instance=ExtResource("2_a8nhc")]
+[node name="MainMenu" type="Node" parent="." unique_id=1982229772]
+script = ExtResource("3_q4jda")
+metadata/_custom_type_script = "uid://06py4uw32cvc"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1598649772]
-transform = Transform3D(0.99999183, -0.0029718464, 0.0027388947, 0.0029824649, 0.999988, -0.0038809774, -0.002727328, 0.0038891144, 0.99998873, 0, 1.5, 0)
+transform = Transform3D(0.9999665, -0.0061897608, 0.005354214, 0.006219386, 0.99996537, -0.005534238, -0.0053197728, 0.005567353, 0.9999704, 0, 1.5, 0)
 top_level = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=924364487]
@@ -65,12 +67,12 @@ metadata/_custom_type_script = "uid://qexl1lhkw2b6"
 [node name="PageCollectionCanvasLayer" parent="GameUI" unique_id=135339754 instance=ExtResource("7_idani")]
 layer = 10
 
-[node name="PostProcess" type="Node" parent="." unique_id=1970874161]
+[node name="PostProcessUI" type="Node" parent="." unique_id=1970874161]
 
-[node name="ScreenColorCanvasLayer" type="CanvasLayer" parent="PostProcess" unique_id=1487558653]
+[node name="ScreenColorCanvasLayer" type="CanvasLayer" parent="PostProcessUI" unique_id=1487558653]
 layer = 20
 
-[node name="ColorRect" type="ColorRect" parent="PostProcess/ScreenColorCanvasLayer" unique_id=477819267]
+[node name="ColorRect" type="ColorRect" parent="PostProcessUI/ScreenColorCanvasLayer" unique_id=477819267]
 material = SubResource("ShaderMaterial_61opr")
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,10 +81,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ScreenPixelationCanvasLayer" type="CanvasLayer" parent="PostProcess" unique_id=21629552]
-layer = 5
+[node name="ScreenPixelationCanvasLayer" type="CanvasLayer" parent="PostProcessUI" unique_id=21629552]
+layer = 3
 
-[node name="ColorRect" type="ColorRect" parent="PostProcess/ScreenPixelationCanvasLayer" unique_id=979681694]
+[node name="ColorRect" type="ColorRect" parent="PostProcessUI/ScreenPixelationCanvasLayer" unique_id=979681694]
 material = SubResource("ShaderMaterial_idani")
 anchors_preset = 15
 anchor_right = 1.0
@@ -91,11 +93,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ScreenScanlinesCanvasLayer" type="CanvasLayer" parent="PostProcess" unique_id=826504326]
+[node name="ScreenScanlinesCanvasLayer" type="CanvasLayer" parent="PostProcessUI" unique_id=826504326]
 layer = 21
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="PostProcess/ScreenScanlinesCanvasLayer" unique_id=1816044698]
+[node name="ColorRect" type="ColorRect" parent="PostProcessUI/ScreenScanlinesCanvasLayer" unique_id=1816044698]
 material = SubResource("ShaderMaterial_w7epw")
 anchors_preset = 15
 anchor_right = 1.0
@@ -104,8 +106,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1797442910]
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1797442910]
 stream = ExtResource("10_0vnc0")
 volume_db = -6.0
 pitch_scale = 0.4
+autoplay = true
 bus = &"GameMusic"

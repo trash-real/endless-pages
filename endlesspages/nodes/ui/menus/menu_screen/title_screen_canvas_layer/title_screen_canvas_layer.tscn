@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bj6jtexourpfa"]
+
+[ext_resource type="Script" uid="uid://dbsr67ys6dcoy" path="res://nodes/ui/menus/menu_screen/title_screen_canvas_layer/title_screen_canvas_layer.gd" id="1_xyo7n"]
+[ext_resource type="PackedScene" uid="uid://cp4nvnf5gqmda" path="res://nodes/ui/enhanced_button/enhanced_button.tscn" id="2_ievy0"]
+
+[node name="TitleScreenCanvasLayer" type="CanvasLayer" unique_id=1512835409]
+layer = 5
+script = ExtResource("1_xyo7n")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1253094868]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1114928309]
+clip_contents = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -415.5
+offset_right = 415.5
+offset_bottom = 235.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[wave freq=5 connected=1][tornado radius=3 freq=2 connected=1]Endless  Pages"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="PlayButton" parent="." unique_id=428910151 instance=ExtResource("2_ievy0")]
+offset_left = -192.75
+offset_top = -64.25
+offset_right = 192.75
+offset_bottom = 64.25
+default_text = "Play"
+default_font_size = 40
+react_text = "[wave]Play"
+react_font_size = 48
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_pressed"]

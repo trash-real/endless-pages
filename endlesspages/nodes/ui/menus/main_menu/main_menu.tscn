@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://btckjrawmheng"]
+
+[ext_resource type="Script" uid="uid://06py4uw32cvc" path="res://nodes/ui/menus/main_menu/main_menu.gd" id="1_re22l"]
+
+[node name="MainMenu" type="Node" unique_id=1660080408]
+script = ExtResource("1_re22l")

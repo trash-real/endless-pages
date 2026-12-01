@@ -19,7 +19,6 @@ var _pages_until_refresh: int = 0
 
 func _ready() -> void:
 	instance = self
-	setup() # Should call from Map when loaded
 
 
 func reset() -> void:

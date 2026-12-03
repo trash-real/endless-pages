@@ -4,6 +4,12 @@ extends Node
 
 signal round_cleared(pages_collected: int)
 
+enum State {
+	BEGIN,
+	PLAYING,
+	END,
+}
+
 var _run: Run
 var _map_scene: PackedScene
 var _map: Node

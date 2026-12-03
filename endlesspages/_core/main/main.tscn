@@ -93,5 +93,4 @@ mouse_filter = 2
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1797442910]
 stream = ExtResource("11_q4jda")
 volume_db = -6.0
-autoplay = true
 bus = &"GameMusic"

@@ -29,7 +29,7 @@ func has(type: Constraint.Type) -> bool:
 
 ## has for multiple types
 func has_any(types: Array) -> bool:
-	for type in types:
+	for type: Constraint.Type in types:
 		if has(type):
 			return true
 	return false
@@ -39,7 +39,7 @@ func has_any(types: Array) -> bool:
 ## If a component applies a restriction, always call this during deactivation.
 func remove_all(holder: Object) -> void:
 	var change: bool = false
-	for type in _holders:
+	for type: Constraint.Type in _holders:
 		var list: Array = _holders[type]
 		if holder in list:
 			list.erase(holder)

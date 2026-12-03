@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PageGenerationSettings" format=3 uid="uid://b0ovwh0dgqnhc"]
+
+[ext_resource type="Script" uid="uid://dlxoff02y80r3" path="res://resources/custom/page_data/page_data.gd" id="1_0jduy"]
+[ext_resource type="Script" uid="uid://dxm5wssn4jcsb" path="res://resources/custom/page_generation_settings/page_generation_settings.gd" id="2_e38m8"]
+
+[resource]
+script = ExtResource("2_e38m8")
+max_pages_to_generate = 6
+metadata/_custom_type_script = "uid://dxm5wssn4jcsb"

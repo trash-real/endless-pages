@@ -2,7 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://c3nnpr8ncdyye" path="res://nodes/game/maps/map_test_1/geometry/tree/tree.tscn" id="1_7cywf"]
 [ext_resource type="PackedScene" uid="uid://ciqtumup17lng" path="res://nodes/game/page/page_scenes/page_with_nail.tscn" id="1_d2ef7"]
+[ext_resource type="Script" uid="uid://5rjqgmhb1sq3" path="res://nodes/game/maps/map.gd" id="1_jbpeu"]
 [ext_resource type="Environment" uid="uid://d02i6uvlds81t" path="res://resources/built-in/world_environment/environment_outside_stars.tres" id="1_u3kvr"]
+[ext_resource type="Resource" uid="uid://hvtfuifw0w1k" path="res://resources/custom/page_generation_settings/page_gen_default.tres" id="2_2rhyg"]
 [ext_resource type="Material" uid="uid://q3jef3f7vebn" path="res://assets/materials/ground_generic1.tres" id="2_rxai3"]
 [ext_resource type="Material" uid="uid://ce5lf8iw2t0nw" path="res://assets/materials/ground_path1.tres" id="5_dsmxk"]
 [ext_resource type="PackedScene" uid="uid://ub6136cfun7q" path="res://nodes/game/player/player.tscn" id="6_pubhh"]
@@ -25,185 +27,188 @@ data = PackedVector3Array(-50, -0.5, 50, -50, -0.5, -50, -50, 0.5, -50, 50, -0.5
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(100, 6, 1)
 
-[node name="MapTest1" type="Node3D" unique_id=1918921851]
+[node name="MapTest1" type="Node3D" unique_id=238611386]
+script = ExtResource("1_jbpeu")
+page_generation_settings = ExtResource("2_2rhyg")
+metadata/_custom_type_script = "uid://5rjqgmhb1sq3"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1351762082]
 environment = ExtResource("1_u3kvr")
 
-[node name="Map" type="Node" parent="." unique_id=673468717]
+[node name="Geometry" type="Node3D" parent="." unique_id=1976688221]
 
-[node name="Ground" type="Node" parent="Map" unique_id=1571779680]
+[node name="Ground" type="Node3D" parent="Geometry" unique_id=1424222791]
 
-[node name="CSGGround" type="CSGBox3D" parent="Map/Ground" unique_id=577551441]
+[node name="CSGGround" type="CSGBox3D" parent="Geometry/Ground" unique_id=577551441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 visible = false
 size = Vector3(100, 1, 100)
 material = ExtResource("2_rxai3")
 
-[node name="GroundMesh" type="MeshInstance3D" parent="Map/Ground" unique_id=102416861]
+[node name="GroundMesh" type="MeshInstance3D" parent="Geometry/Ground" unique_id=102416861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("ArrayMesh_7cywf")
 
-[node name="GroundCollider" type="StaticBody3D" parent="Map/Ground" unique_id=1211079885]
+[node name="GroundCollider" type="StaticBody3D" parent="Geometry/Ground" unique_id=1211079885]
 metadata/surface_type = "grass"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Ground/GroundCollider" unique_id=754565564]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Ground/GroundCollider" unique_id=754565564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("ConcavePolygonShape3D_dsmxk")
 
-[node name="Paths" type="CSGCombiner3D" parent="Map" unique_id=970590390]
+[node name="Paths" type="CSGCombiner3D" parent="Geometry" unique_id=970590390]
 use_collision = true
 metadata/surface_type = "path"
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Map/Paths" unique_id=1994787117]
+[node name="CSGBox3D" type="CSGBox3D" parent="Geometry/Paths" unique_id=1994787117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 15.5)
 size = Vector3(2, 0.1, 61)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="Map/Paths" unique_id=1419850608]
+[node name="CSGBox3D8" type="CSGBox3D" parent="Geometry/Paths" unique_id=1419850608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, -0.03, -14.912231)
 size = Vector3(2, 0.1, 34.907227)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Map/Paths" unique_id=159382955]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Geometry/Paths" unique_id=159382955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, -0.03, -3.9959717)
 size = Vector3(2, 0.1, 55.21631)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Map/Paths" unique_id=339505308]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Geometry/Paths" unique_id=339505308]
 transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 13.062179, -0.03, -3.4999995)
 size = Vector3(2, 0.1, 30)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="Map/Paths" unique_id=2002530175]
+[node name="CSGBox3D7" type="CSGBox3D" parent="Geometry/Paths" unique_id=2002530175]
 transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, -13.218603, -0.03, 9.337891)
 size = Vector3(2, 0.1, 30.648438)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="Map/Paths" unique_id=649196024]
+[node name="CSGBox3D5" type="CSGBox3D" parent="Geometry/Paths" unique_id=649196024]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 0.027899742, -0.03, -31.37207)
 size = Vector3(2, 0.1, 52)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="Map/Paths" unique_id=523544429]
+[node name="CSGBox3D11" type="CSGBox3D" parent="Geometry/Paths" unique_id=523544429]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, -11.532281, -0.03, 37.62793)
 size = Vector3(2, 0.1, 23.120361)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Map/Paths" unique_id=1306847180]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Geometry/Paths" unique_id=1306847180]
 transform = Transform3D(0.5, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.5, 13.498997, -0.03, 30.247803)
 size = Vector3(2, 0.1, 30.020508)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="Map/Paths" unique_id=821377685]
+[node name="CSGBox3D9" type="CSGBox3D" parent="Geometry/Paths" unique_id=821377685]
 transform = Transform3D(0.86602545, 0, -0.5, 0, 1, 0, 0.5, 0, 0.86602545, -33.501003, -0.03, 15.247803)
 size = Vector3(2, 0.1, 30.020508)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D10" type="CSGBox3D" parent="Map/Paths" unique_id=1627902556]
+[node name="CSGBox3D10" type="CSGBox3D" parent="Geometry/Paths" unique_id=1627902556]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -31.984562, -0.03, 32.33716)
 size = Vector3(2, 0.1, 21.686584)
 material = ExtResource("5_dsmxk")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="Map/Paths" unique_id=650939589]
+[node name="CSGBox3D6" type="CSGBox3D" parent="Geometry/Paths" unique_id=650939589]
 transform = Transform3D(0.5, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.5, 34.165062, -0.03, -36.25)
 size = Vector3(2, 0.1, 21)
 material = ExtResource("5_dsmxk")
 
-[node name="Trees" type="Node" parent="Map" unique_id=944331425]
+[node name="Trees" type="Node3D" parent="Geometry" unique_id=1357921919]
 
-[node name="Tree" parent="Map/Trees" unique_id=161248541 instance=ExtResource("1_7cywf")]
+[node name="Tree" parent="Geometry/Trees" unique_id=161248541 instance=ExtResource("1_7cywf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
 
-[node name="PageWithNail" parent="Map/Trees/Tree" unique_id=1218609770 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree" unique_id=1218609770 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree11" parent="Map/Trees" unique_id=1338400471 instance=ExtResource("1_7cywf")]
+[node name="Tree11" parent="Geometry/Trees" unique_id=1338400471 instance=ExtResource("1_7cywf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -33)
 
-[node name="PageWithNail" parent="Map/Trees/Tree11" unique_id=305102015 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree11" unique_id=305102015 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree9" parent="Map/Trees" unique_id=839069700 instance=ExtResource("1_7cywf")]
+[node name="Tree9" parent="Geometry/Trees" unique_id=839069700 instance=ExtResource("1_7cywf")]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -23, 0, 35)
 
-[node name="PageWithNail" parent="Map/Trees/Tree9" unique_id=1606175579 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree9" unique_id=1606175579 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree8" parent="Map/Trees" unique_id=1872691078 instance=ExtResource("1_7cywf")]
+[node name="Tree8" parent="Geometry/Trees" unique_id=1872691078 instance=ExtResource("1_7cywf")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 47)
 
-[node name="PageWithNail" parent="Map/Trees/Tree8" unique_id=645335864 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree8" unique_id=645335864 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree7" parent="Map/Trees" unique_id=345730960 instance=ExtResource("1_7cywf")]
+[node name="Tree7" parent="Geometry/Trees" unique_id=345730960 instance=ExtResource("1_7cywf")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 30)
 
-[node name="PageWithNail" parent="Map/Trees/Tree7" unique_id=1782975385 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree7" unique_id=1782975385 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree10" parent="Map/Trees" unique_id=717831345 instance=ExtResource("1_7cywf")]
+[node name="Tree10" parent="Geometry/Trees" unique_id=717831345 instance=ExtResource("1_7cywf")]
 transform = Transform3D(0.49999997, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.49999997, -37, 0, 17)
 
-[node name="PageWithNail" parent="Map/Trees/Tree10" unique_id=1794932323 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree10" unique_id=1794932323 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree5" parent="Map/Trees" unique_id=1450864753 instance=ExtResource("1_7cywf")]
+[node name="Tree5" parent="Geometry/Trees" unique_id=1450864753 instance=ExtResource("1_7cywf")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28, 0, -15)
 
-[node name="PageWithNail" parent="Map/Trees/Tree5" unique_id=511049974 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree5" unique_id=511049974 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree6" parent="Map/Trees" unique_id=1438099575 instance=ExtResource("1_7cywf")]
+[node name="Tree6" parent="Geometry/Trees" unique_id=1438099575 instance=ExtResource("1_7cywf")]
 transform = Transform3D(-0.86602545, 0, 0.49999997, 0, 1, 0, -0.49999997, 0, -0.86602545, -16, 0, 10)
 
-[node name="PageWithNail" parent="Map/Trees/Tree6" unique_id=2059388277 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree6" unique_id=2059388277 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree2" parent="Map/Trees" unique_id=1506114999 instance=ExtResource("1_7cywf")]
+[node name="Tree2" parent="Geometry/Trees" unique_id=1506114999 instance=ExtResource("1_7cywf")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28, 0, -12)
 
-[node name="PageWithNail" parent="Map/Trees/Tree2" unique_id=397727717 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree2" unique_id=397727717 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree4" parent="Map/Trees" unique_id=730226054 instance=ExtResource("1_7cywf")]
+[node name="Tree4" parent="Geometry/Trees" unique_id=730226054 instance=ExtResource("1_7cywf")]
 transform = Transform3D(0.49999997, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.49999997, 44, 0, -42)
 
-[node name="PageWithNail" parent="Map/Trees/Tree4" unique_id=801610622 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree4" unique_id=801610622 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree3" parent="Map/Trees" unique_id=714618010 instance=ExtResource("1_7cywf")]
+[node name="Tree3" parent="Geometry/Trees" unique_id=714618010 instance=ExtResource("1_7cywf")]
 transform = Transform3D(0.5000001, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5000001, 24, 0, 22)
 
-[node name="PageWithNail" parent="Map/Trees/Tree3" unique_id=989164293 instance=ExtResource("1_d2ef7")]
+[node name="PageWithNail" parent="Geometry/Trees/Tree3" unique_id=989164293 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="WorldBoundaries" type="Node" parent="Map" unique_id=2015953903]
+[node name="WorldBoundaries" type="Node3D" parent="Geometry" unique_id=711755316]
 
-[node name="WorldBoundary" type="StaticBody3D" parent="Map/WorldBoundaries" unique_id=940631400]
+[node name="WorldBoundary" type="StaticBody3D" parent="Geometry/WorldBoundaries" unique_id=940631400]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/WorldBoundaries/WorldBoundary" unique_id=1139508859]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WorldBoundaries/WorldBoundary" unique_id=1139508859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 50.5)
 shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="WorldBoundary2" type="StaticBody3D" parent="Map/WorldBoundaries" unique_id=798443735]
+[node name="WorldBoundary2" type="StaticBody3D" parent="Geometry/WorldBoundaries" unique_id=798443735]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/WorldBoundaries/WorldBoundary2" unique_id=1110094192]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WorldBoundaries/WorldBoundary2" unique_id=1110094192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 50.5)
 shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="WorldBoundary3" type="StaticBody3D" parent="Map/WorldBoundaries" unique_id=780528600]
+[node name="WorldBoundary3" type="StaticBody3D" parent="Geometry/WorldBoundaries" unique_id=780528600]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/WorldBoundaries/WorldBoundary3" unique_id=922050103]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WorldBoundaries/WorldBoundary3" unique_id=922050103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 50.5)
 shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="WorldBoundary4" type="StaticBody3D" parent="Map/WorldBoundaries" unique_id=2029740136]
+[node name="WorldBoundary4" type="StaticBody3D" parent="Geometry/WorldBoundaries" unique_id=2029740136]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/WorldBoundaries/WorldBoundary4" unique_id=436405267]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WorldBoundaries/WorldBoundary4" unique_id=436405267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 50.5)
 shape = SubResource("BoxShape3D_g4v7s")
 

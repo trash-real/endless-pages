@@ -13,9 +13,6 @@ func load_level_packed(scene: PackedScene) -> void:
 	if is_instance_valid(scene) and scene is PackedScene:
 		var level := scene.instantiate()
 		add_child(level)
-	
-	# HACK
-	PageManager.instance.setup()
 
 
 func _enter_tree() -> void:

@@ -23,8 +23,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if OS.is_debug_build():
 		_handle_debug_input(event)
 	
-	if event.is_action_pressed("ui_cancel"):
-		get_tree().quit()
+	#if event.is_action_pressed("ui_cancel"):
+		#get_tree().quit()
 	
 	if not enabled:
 		return

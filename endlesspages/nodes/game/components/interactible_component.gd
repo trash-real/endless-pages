@@ -24,5 +24,5 @@ func set_targeted(targeted: bool) -> void:
 
 
 func set_enabled(enabled: bool) -> void:
-	for c in _colliders:
+	for c: CollisionShape3D in _colliders:
 		c.set_deferred("disabled", not enabled)

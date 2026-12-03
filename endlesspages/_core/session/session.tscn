@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bkk5qj7qd8mpn"]
+
+[ext_resource type="Script" uid="uid://dw4jn3pyn2e4c" path="res://_core/session/session.gd" id="1_rm6ir"]
+[ext_resource type="Script" uid="uid://qexl1lhkw2b6" path="res://nodes/game/page/page_manager/page_manager.gd" id="2_tdnbu"]
+[ext_resource type="PackedScene" uid="uid://c75lrvjg4mlu7" path="res://nodes/ui/page_collection_canvas/page_collection_canvas_layer.tscn" id="3_vuvf8"]
+
+[node name="Session" type="Node" unique_id=1543490130]
+script = ExtResource("1_rm6ir")
+metadata/_custom_type_script = "uid://dw4jn3pyn2e4c"
+
+[node name="PageManager" type="Node" parent="." unique_id=1402389062]
+script = ExtResource("2_tdnbu")
+metadata/_custom_type_script = "uid://qexl1lhkw2b6"
+
+[node name="InGameUI" type="Node" parent="." unique_id=1248173021]
+
+[node name="PageCollectionCanvasLayer" parent="InGameUI" unique_id=135339754 instance=ExtResource("3_vuvf8")]

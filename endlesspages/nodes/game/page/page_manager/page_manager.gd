@@ -2,11 +2,9 @@ class_name PageManager
 extends Node
 ## Handles randomly generating pages in a map.
 
-static var instance: PageManager
-
 signal page_taken(page: Page)
 
-@export var settings: PageGenerationSettings
+var settings: PageGenerationSettings
 
 var _all_pages: Array[Page]
 var _pool: Array[Page]
@@ -17,21 +15,13 @@ var _last_collected: Page
 var _pages_until_refresh: int = 0
 
 
-func _ready() -> void:
-	instance = self
-
-
-func reset() -> void:
-	_last_collected = null
-	_total_collected = 0
-
-
-func setup() -> void:
-	# Get all pages in array
-	var all = get_tree().get_nodes_in_group("Page")
-	for page in all:
-		if page is Page:
-			_all_pages.push_back(page)
+## Finds every page inside the map and generates the first set.
+func setup(map: Map) -> void:
+	settings = map.page_generation_settings
+	
+	# owned = false so pages inside instanced scenes are found too
+	for node: Node in map.find_children("*", "Page", true, false):
+		_all_pages.push_back(node as Page)
 	
 	refresh()
 

@@ -30,14 +30,34 @@ text = "[wave freq=5 connected=1][tornado radius=3 freq=2 connected=1]Endless  P
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="PlayButton" parent="." unique_id=428910151 instance=ExtResource("2_ievy0")]
-offset_left = -192.75
-offset_top = -64.25
-offset_right = 192.75
-offset_bottom = 64.25
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=914978122]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -204.0
+offset_top = -90.0
+offset_right = 204.0
+offset_bottom = 213.00012
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayButton" parent="VBoxContainer" unique_id=428910151 instance=ExtResource("2_ievy0")]
+layout_mode = 2
+size_flags_vertical = 3
 default_text = "Play"
 default_font_size = 40
 react_text = "[wave]Play"
 react_font_size = 48
 
-[connection signal="pressed" from="PlayButton" to="." method="_on_play_pressed"]
+[node name="QuitButton" parent="VBoxContainer" unique_id=1716204127 instance=ExtResource("2_ievy0")]
+layout_mode = 2
+size_flags_vertical = 3
+default_text = "Quit"
+default_font_size = 40
+react_text = "[shake]Quit"
+react_font_size = 48
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_pressed"]

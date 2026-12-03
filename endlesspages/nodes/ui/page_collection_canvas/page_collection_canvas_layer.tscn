@@ -35,12 +35,14 @@ metadata/_custom_type_script = "uid://dqiid0ps7nvv6"
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
 bg_color = Color(1, 1, 1, 1)
 
-[node name="PageCollectionCanvasLayer" type="CanvasLayer" unique_id=135339754 node_paths=PackedStringArray("_page_count_container", "_page_count_text_old", "_page_count_text_new", "_fade_up_anim")]
+[node name="PageCollectionCanvasLayer" type="CanvasLayer" unique_id=135339754 node_paths=PackedStringArray("_page_count_container", "_page_count_text_old", "_page_count_text_new", "_pages_required_text", "_fade_up_anim")]
+layer = 5
 script = ExtResource("1_tvrn2")
 _number_tween_settings_list = Array[ExtResource("3_ee1f3")]([SubResource("Resource_ee1f3"), SubResource("Resource_3dwfy"), SubResource("Resource_eo700")])
 _page_count_container = NodePath("Control/UIFadeUpAnimator/Mask/HBoxContainer/VBoxContainer")
 _page_count_text_old = NodePath("Control/UIFadeUpAnimator/Mask/HBoxContainer/VBoxContainer/PageCountOld")
 _page_count_text_new = NodePath("Control/UIFadeUpAnimator/Mask/HBoxContainer/VBoxContainer/PageCountNew")
+_pages_required_text = NodePath("Control/UIFadeUpAnimator/Mask/HBoxContainer/RequiredPagesText")
 _fade_up_anim = NodePath("Control/UIFadeUpAnimator")
 
 [node name="Control" type="Control" parent="." unique_id=702897249]

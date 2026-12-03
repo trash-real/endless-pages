@@ -24,7 +24,7 @@ func init() -> void:
 	_input = _player.components.get_component(InputComponent)
 	
 	create_bind(_input.mouse_motion, _on_input_mouse_motion)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func tick(delta: float) -> void:

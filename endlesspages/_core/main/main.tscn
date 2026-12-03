@@ -1,15 +1,12 @@
 [gd_scene format=3 uid="uid://b3cs3rvxe7hjk"]
 
-[ext_resource type="Script" uid="uid://mtpqeynj1nmv" path="res://nodes/game/maps/level_loader.gd" id="1_q4jda"]
+[ext_resource type="Script" uid="uid://dm71005cpr6tm" path="res://_core/main/game.gd" id="1_070j6"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_a8nhc"]
 [ext_resource type="Script" uid="uid://06py4uw32cvc" path="res://nodes/ui/menus/main_menu/main_menu.gd" id="3_q4jda"]
-[ext_resource type="Script" uid="uid://qexl1lhkw2b6" path="res://nodes/game/page/page_manager/page_manager.gd" id="4_61opr"]
 [ext_resource type="Shader" uid="uid://ddfqdbve8eskp" path="res://assets/shaders/fourcolors_screen.gdshader" id="4_weaco"]
-[ext_resource type="Resource" uid="uid://hvtfuifw0w1k" path="res://resources/custom/page_generation_settings/default_page_generation_settings.tres" id="5_w7epw"]
-[ext_resource type="PackedScene" uid="uid://c75lrvjg4mlu7" path="res://nodes/ui/page_collection_canvas/page_collection_canvas_layer.tscn" id="7_idani"]
 [ext_resource type="Shader" uid="uid://jtd7iubqexkm" path="res://assets/shaders/scanlines.gdshader" id="8_ks4bd"]
 [ext_resource type="Shader" uid="uid://bw3qhc25iqfbg" path="res://assets/shaders/screen_pixelation.gdshader" id="9_0vnc0"]
-[ext_resource type="AudioStream" uid="uid://ua8y1wt5pgjw" path="res://assets/audio/music/menu_loop.ogg" id="10_0vnc0"]
+[ext_resource type="AudioStream" uid="uid://bghfkp4ir4ckd" path="res://assets/audio/music/mesolo_overworld.wav" id="11_q4jda"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_61opr"]
 shader = ExtResource("4_weaco")
@@ -29,18 +26,15 @@ shader_parameter/halftone_angle = 45.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w7epw"]
 shader = ExtResource("8_ks4bd")
 shader_parameter/line_density = 100.0
-shader_parameter/line_opacity = 0.1999999955296
+shader_parameter/line_opacity = 0.0
 shader_parameter/line_thickness = 0.5000000074506
 shader_parameter/enable_flicker = false
 shader_parameter/flicker_speed = 5.0
 shader_parameter/flicker_intensity = 0.02
 
-[node name="Main" type="Node" unique_id=1822949558]
-
-[node name="LevelLoader" type="Node" parent="." unique_id=1355024626]
-process_mode = 1
-script = ExtResource("1_q4jda")
-metadata/_custom_type_script = "uid://mtpqeynj1nmv"
+[node name="Game" type="Node" unique_id=1178317979]
+script = ExtResource("1_070j6")
+metadata/_custom_type_script = "uid://dm71005cpr6tm"
 
 [node name="MainMenu" type="Node" parent="." unique_id=1982229772]
 script = ExtResource("3_q4jda")
@@ -49,6 +43,7 @@ metadata/_custom_type_script = "uid://06py4uw32cvc"
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1598649772]
 transform = Transform3D(0.9999665, -0.0061897608, 0.005354214, 0.006219386, 0.99996537, -0.005534238, -0.0053197728, 0.005567353, 0.9999704, 0, 1.5, 0)
 top_level = true
+current = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=924364487]
 process_priority = 300
@@ -56,16 +51,6 @@ process_physics_priority = 300
 script = ExtResource("3_a8nhc")
 interpolation_mode = 1
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
-
-[node name="PageManager" type="Node" parent="." unique_id=1010026956]
-script = ExtResource("4_61opr")
-settings = ExtResource("5_w7epw")
-metadata/_custom_type_script = "uid://qexl1lhkw2b6"
-
-[node name="GameUI" type="Node" parent="." unique_id=158187144]
-
-[node name="PageCollectionCanvasLayer" parent="GameUI" unique_id=135339754 instance=ExtResource("7_idani")]
-layer = 10
 
 [node name="PostProcessUI" type="Node" parent="." unique_id=1970874161]
 
@@ -95,7 +80,6 @@ mouse_filter = 2
 
 [node name="ScreenScanlinesCanvasLayer" type="CanvasLayer" parent="PostProcessUI" unique_id=826504326]
 layer = 21
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="PostProcessUI/ScreenScanlinesCanvasLayer" unique_id=1816044698]
 material = SubResource("ShaderMaterial_w7epw")
@@ -107,8 +91,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1797442910]
-stream = ExtResource("10_0vnc0")
+stream = ExtResource("11_q4jda")
 volume_db = -6.0
-pitch_scale = 0.4
 autoplay = true
 bus = &"GameMusic"

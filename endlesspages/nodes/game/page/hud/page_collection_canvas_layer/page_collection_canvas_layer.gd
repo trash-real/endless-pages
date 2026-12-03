@@ -1,3 +1,4 @@
+class_name PageCollectionCanvasLayer
 extends CanvasLayer
 
 @export_group("Tweening")
@@ -7,6 +8,7 @@ extends CanvasLayer
 @export var _page_count_container: BoxContainer
 @export var _page_count_text_old: RichTextLabel
 @export var _page_count_text_new: RichTextLabel
+@export var _pages_required_text: RichTextLabel
 @export var _fade_up_anim: UIFadeUpAnimator
 
 var _count_tween: Tween
@@ -17,23 +19,19 @@ const COUNT_END_POS: Vector2 = Vector2(0.0, 22.0)
 const FADE_OUT_BUFFER: float = 0.5
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	PageManager.instance.page_taken.connect(_on_page_taken)
-
-
-func _update_count() -> void:
-	_page_count_text_old.text = str(PageManager.instance.get_total_collected() - 1)
-	_page_count_text_new.text = str(PageManager.instance.get_total_collected())
+func _update_count(count: int) -> void:
+	_page_count_text_old.text = str(count - 1)
+	_page_count_text_new.text = str(count)
 	_page_count_container.offset_transform_position = COUNT_START_POS
 
 
-func _on_page_taken(page: Page) -> void:
+## Called by Session.
+func show_page_collected(page: Page, count: int) -> void:
 	_newest_page = page
 	if _count_tween:
 		_count_tween.kill()
 	
-	_update_count()
+	_update_count(count)
 	
 	if _should_continue(page):
 		await _fade_up_anim.fade_in().finished
@@ -48,8 +46,12 @@ func _on_page_taken(page: Page) -> void:
 		_fade_up_anim.fade_out()
 
 
+func set_required_pages(amount: int) -> void:
+	_pages_required_text.text = str(amount)
+
+
 func _tween_page_count() -> Tween:
-	var settings = _number_tween_settings_list.pick_random()
+	var settings: TweenSettings = _number_tween_settings_list.pick_random()
 	
 	_count_tween = create_tween()
 	_count_tween.tween_property(_page_count_container, "offset_transform_position", COUNT_END_POS, settings.time)\

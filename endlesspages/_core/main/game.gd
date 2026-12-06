@@ -18,6 +18,8 @@ const TRANSITIONS: Dictionary = {
 const SESSION_SCENE: PackedScene = preload("res://_core/session/session.tscn")
 # TODO: get from saved map selection once there's more than one map
 const MAP: PackedScene = preload("uid://cmfdtq1nrum3s")
+# TODO: get from saved character selection
+const CHARACTER: CharacterProfile = preload("uid://ce15tggqnm1nu")
 
 var state: StateMachine = StateMachine.new(State.MENU, TRANSITIONS)
 
@@ -36,7 +38,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Stand-in until there's a pause menu.
+	# TODO: make a pause menu
 	if event.is_action_pressed("ui_cancel") and state.get_state() == State.PLAYING:
 		get_viewport().set_input_as_handled()
 		state.request(State.MENU)
@@ -57,6 +59,7 @@ func _enter_state(s: int) -> void:
 			_main_menu.close_current_menu()
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			_run = Run.new()
+			_run.character_profile = CHARACTER.duplicate(true)
 			_start_session()
 
 

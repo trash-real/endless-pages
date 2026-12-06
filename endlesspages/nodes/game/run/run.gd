@@ -3,12 +3,13 @@ extends RefCounted
 ## State that lasts from pressing Play until returning to the menu.
 ##
 ## Created by Game when play starts and is passed into each round's session.[br]
-## Holds what has to survive the map resetting between rounds.
+## Holds what survives the reset between rounds.
 
-# TODO: Move to a config resource for different game modes
+# TODO: move to a config resource for different game modes
 const FIRST_ROUND_PAGES: int = 4
 const PAGES_ADDED_PER_ROUND: int = 1
 
+var character_profile: CharacterProfile
 ## The round being played. Starts at 1.
 var round_number: int = 1
 ## Pages collected in every round cleared so far.

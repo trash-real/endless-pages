@@ -38,19 +38,19 @@ func play_one_shot_at_position(event: AudioEvent, pos: Vector3, overwrite: bool 
 
 ## Creates audio players and adds them to the pool.
 func _create_audio_players() -> void:
+	# Nondirectional
 	for i in range(AUDIO_PLAYERS):
 		var a := AudioStreamPlayer.new()
 		a.autoplay = false
 		_audio_players.push_back(a)
 		add_child(a)
-		print("Created AudioStreamPlayer")
 	
+	# 3D
 	for i in range(AUDIO_PLAYERS_3D):
 		var a := AudioStreamPlayer3D.new()
 		a.autoplay = false
 		_audio_players_3d.push_back(a)
 		add_child(a)
-		print("Created AudioStreamPlayer3D")
 
 
 ## Finds a free AudioStreamPlayer in the pool to use.

@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="1_xy23d"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="2_12ow2"]
 [ext_resource type="Texture2D" uid="uid://oma3aqhh4qor" path="res://assets/art/icons/enemy/chaser_icon.aseprite" id="2_bxokf"]
-[ext_resource type="Resource" uid="uid://b04tg5vcvrh24" path="res://resources/custom/player_stats/default_player_stats.tres" id="2_fv834"]
 [ext_resource type="Script" uid="uid://dfn22qoql1065" path="res://nodes/game/components/gravity_component.gd" id="4_86jdl"]
 [ext_resource type="Script" uid="uid://bmq1lwfn58w1p" path="res://nodes/game/player/player_components/movement/player_movement.gd" id="6_3fw2k"]
 [ext_resource type="Script" uid="uid://bnebmfopig042" path="res://nodes/game/player/player_components/interaction/player_interaction.gd" id="7_3qea4"]
@@ -87,7 +86,6 @@ metadata/_custom_type_script = "uid://dqiid0ps7nvv6"
 
 [node name="Player" type="CharacterBody3D" unique_id=57277150]
 script = ExtResource("1_86jdl")
-stats = ExtResource("2_fv834")
 metadata/_custom_type_script = "uid://bofihe1krjy8i"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1413062164]

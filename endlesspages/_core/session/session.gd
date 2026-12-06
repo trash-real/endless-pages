@@ -12,7 +12,7 @@ enum State {
 
 var _run: Run
 var _map_scene: PackedScene
-var _map: Node
+var _map: Map
 
 @onready var _page_manager: PageManager = $PageManager
 @onready var _page_hud: PageCollectionCanvasLayer = $InGameUI/PageCollectionCanvasLayer
@@ -32,6 +32,8 @@ func _ready() -> void:
 	_page_manager.setup(_map)
 	
 	_page_hud.set_required_pages(_run.pages_required())
+	
+	_map.spawn_player(_run.character_profile.stats)
 
 
 func _on_page_taken(page: Page) -> void:

@@ -7,7 +7,6 @@
 [ext_resource type="Resource" uid="uid://hvtfuifw0w1k" path="res://resources/custom/page_generation_settings/page_gen_default.tres" id="2_2rhyg"]
 [ext_resource type="Material" uid="uid://q3jef3f7vebn" path="res://assets/materials/ground_generic1.tres" id="2_rxai3"]
 [ext_resource type="Material" uid="uid://ce5lf8iw2t0nw" path="res://assets/materials/ground_path1.tres" id="5_dsmxk"]
-[ext_resource type="PackedScene" uid="uid://ub6136cfun7q" path="res://nodes/game/player/player.tscn" id="6_pubhh"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7cywf"]
 _surfaces = [{
@@ -27,9 +26,10 @@ data = PackedVector3Array(-50, -0.5, 50, -50, -0.5, -50, -50, 0.5, -50, 50, -0.5
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(100, 6, 1)
 
-[node name="MapTest1" type="Node3D" unique_id=238611386]
+[node name="MapTest1" type="Node3D" unique_id=238611386 node_paths=PackedStringArray("spawn_locations")]
 script = ExtResource("1_jbpeu")
 page_generation_settings = ExtResource("2_2rhyg")
+spawn_locations = [NodePath("SpawnLocations/Marker3D"), NodePath("SpawnLocations/Marker3D2"), NodePath("SpawnLocations/Marker3D3"), NodePath("SpawnLocations/Marker3D4")]
 metadata/_custom_type_script = "uid://5rjqgmhb1sq3"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1351762082]
@@ -61,8 +61,8 @@ use_collision = true
 metadata/surface_type = "path"
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Geometry/Paths" unique_id=1994787117]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 15.5)
-size = Vector3(2, 0.1, 61)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 17)
+size = Vector3(2, 0.1, 64)
 material = ExtResource("5_dsmxk")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="Geometry/Paths" unique_id=1419850608]
@@ -73,6 +73,11 @@ material = ExtResource("5_dsmxk")
 [node name="CSGBox3D3" type="CSGBox3D" parent="Geometry/Paths" unique_id=159382955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, -0.03, -3.9959717)
 size = Vector3(2, 0.1, 55.21631)
+material = ExtResource("5_dsmxk")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Geometry/Paths" unique_id=1098060781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -0.03, -40.104126)
+size = Vector3(2, 0.1, 17)
 material = ExtResource("5_dsmxk")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Geometry/Paths" unique_id=339505308]
@@ -88,6 +93,16 @@ material = ExtResource("5_dsmxk")
 [node name="CSGBox3D5" type="CSGBox3D" parent="Geometry/Paths" unique_id=649196024]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 0.027899742, -0.03, -31.37207)
 size = Vector3(2, 0.1, 52)
+material = ExtResource("5_dsmxk")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Geometry/Paths" unique_id=330792523]
+transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 37.5279, -0.03, 6.6279287)
+size = Vector3(2, 0.1, 23)
+material = ExtResource("5_dsmxk")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Geometry/Paths" unique_id=1073308674]
+transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, -37.4721, -0.03, 1.6279287)
+size = Vector3(2, 0.1, 23)
 material = ExtResource("5_dsmxk")
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="Geometry/Paths" unique_id=523544429]
@@ -135,14 +150,8 @@ transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -23, 0, 
 [node name="PageWithNail" parent="Geometry/Trees/Tree9" unique_id=1606175579 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
-[node name="Tree8" parent="Geometry/Trees" unique_id=1872691078 instance=ExtResource("1_7cywf")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 47)
-
-[node name="PageWithNail" parent="Geometry/Trees/Tree8" unique_id=645335864 instance=ExtResource("1_d2ef7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
-
 [node name="Tree7" parent="Geometry/Trees" unique_id=345730960 instance=ExtResource("1_7cywf")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 30)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 8)
 
 [node name="PageWithNail" parent="Geometry/Trees/Tree7" unique_id=1782975385 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
@@ -160,7 +169,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
 [node name="Tree6" parent="Geometry/Trees" unique_id=1438099575 instance=ExtResource("1_7cywf")]
-transform = Transform3D(-0.86602545, 0, 0.49999997, 0, 1, 0, -0.49999997, 0, -0.86602545, -16, 0, 10)
+transform = Transform3D(-0.86602545, 0, 0.49999997, 0, 1, 0, -0.49999997, 0, -0.86602545, -15, 0, 11)
 
 [node name="PageWithNail" parent="Geometry/Trees/Tree6" unique_id=2059388277 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
@@ -178,7 +187,7 @@ transform = Transform3D(0.49999997, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.4999
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
 
 [node name="Tree3" parent="Geometry/Trees" unique_id=714618010 instance=ExtResource("1_7cywf")]
-transform = Transform3D(0.5000001, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, 0.5000001, 24, 0, 22)
+transform = Transform3D(0.86602545, 0, 0.49999997, 0, 1, 0, -0.49999997, 0, 0.86602545, 17, 0, 26)
 
 [node name="PageWithNail" parent="Geometry/Trees/Tree3" unique_id=989164293 instance=ExtResource("1_d2ef7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
@@ -212,4 +221,16 @@ transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 50.5)
 shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="Player" parent="." unique_id=57277150 instance=ExtResource("6_pubhh")]
+[node name="SpawnLocations" type="Node3D" parent="." unique_id=934938691]
+
+[node name="Marker3D" type="Marker3D" parent="SpawnLocations" unique_id=964735669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48)
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnLocations" unique_id=1021097214]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 10, 0, -48)
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnLocations" unique_id=958003682]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 48, 0, 6.606477)
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnLocations" unique_id=1330642818]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -48, 0, 1.6070306)

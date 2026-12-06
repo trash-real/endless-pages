@@ -7,12 +7,17 @@ extends CharacterBody3D
 ## - Forwarding ticks to the [ComponentHost].[br]
 ## - Applying movement.
 
-@export var stats: PlayerStats
+var stats: PlayerStats = preload("res://resources/custom/player_stats/default_player_stats.tres")
 
 var movement_state: StateMachine = StateMachine.new(PlayerMovement.MovementState.STILL)
 var light_state: StateMachine = StateMachine.new(PlayerFlashlightController.LightState.ON)
 
 @onready var components: ComponentHost = ComponentHost.new(self)
+
+
+## Call before adding to tree.
+func setup(s: PlayerStats) -> void:
+	stats = s
 
 
 func _ready() -> void:
@@ -21,8 +26,6 @@ func _ready() -> void:
 	Constraints.changed.connect(components.refresh_all)
 	movement_state.changed.connect(func(_a, _b): components.refresh_all())
 	light_state.changed.connect(func(_a, _b): components.refresh_all())
-	
-	enable()
 
 
 func _process(delta: float) -> void:

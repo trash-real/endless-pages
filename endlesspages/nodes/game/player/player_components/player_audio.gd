@@ -31,7 +31,5 @@ func _on_light_released() -> void:
 
 
 func _on_stepped() -> void:
-	_step_player.stream = _step_event.stream
-	_step_player.bus = _step_event.bus
-	_step_player.volume_db = _step_event.volume_db
+	_step_event.apply_to(_step_player)
 	_step_player.play()

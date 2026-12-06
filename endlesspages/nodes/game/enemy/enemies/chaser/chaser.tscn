@@ -31,7 +31,6 @@ metadata/_custom_type_script = "uid://dqiid0ps7nvv6"
 [sub_resource type="Resource" id="Resource_ededu"]
 script = ExtResource("6_ededu")
 ease = 0
-trans = 10
 metadata/_custom_type_script = "uid://dqiid0ps7nvv6"
 
 [node name="Chaser" type="CharacterBody3D" unique_id=826198317]
@@ -59,7 +58,7 @@ texture_filter = 0
 sprite_frames = ExtResource("2_dhyga")
 animation = &"walk"
 autoplay = "walk"
-frame_progress = 0.38151193
+frame_progress = 0.35808688
 speed_scale = 0.8
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=804800493]
@@ -77,6 +76,10 @@ metadata/_custom_type_script = "uid://c0oky3gy0l1n1"
 [node name="ChaserBrain" type="Node" parent="." unique_id=1638224325 node_paths=PackedStringArray("_attractor", "_visual", "_sprite")]
 script = ExtResource("4_dhyga")
 emerge_tween_settings = SubResource("Resource_dhyga")
+near_speed = 3.0
+far_speed = 20.0
+near_distance = 10.0
+catch_distance = 1.5
 die_tween_settings = SubResource("Resource_ededu")
 _attractor = NodePath("../FlashlightAttractorComponent")
 _visual = NodePath("../Visual")

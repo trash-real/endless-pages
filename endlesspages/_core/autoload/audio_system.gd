@@ -19,9 +19,7 @@ func play_one_shot_nondirectional(event: AudioEvent, overwrite: bool = true) -> 
 	var player := _find_audio_player(overwrite)
 	if not is_instance_valid(player):
 		return
-	player.stream = event.stream
-	player.bus = event.bus
-	player.volume_db = event.volume_db
+	event.apply_to(player)
 	player.play()
 
 
@@ -29,9 +27,7 @@ func play_one_shot_at_position(event: AudioEvent, pos: Vector3, overwrite: bool 
 	var player := _find_audio_player_3d(overwrite)
 	if not is_instance_valid(player):
 		return
-	player.stream = event.stream
-	player.bus = event.bus
-	player.volume_db = event.volume_db
+	event.apply_to(player)
 	player.global_position = pos
 	player.play()
 

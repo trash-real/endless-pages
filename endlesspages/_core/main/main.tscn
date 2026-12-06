@@ -6,7 +6,6 @@
 [ext_resource type="Shader" uid="uid://ddfqdbve8eskp" path="res://assets/shaders/fourcolors_screen.gdshader" id="4_weaco"]
 [ext_resource type="Shader" uid="uid://jtd7iubqexkm" path="res://assets/shaders/scanlines.gdshader" id="8_ks4bd"]
 [ext_resource type="Shader" uid="uid://bw3qhc25iqfbg" path="res://assets/shaders/screen_pixelation.gdshader" id="9_0vnc0"]
-[ext_resource type="AudioStream" uid="uid://bghfkp4ir4ckd" path="res://assets/audio/music/mesolo_overworld.wav" id="11_q4jda"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_61opr"]
 shader = ExtResource("4_weaco")
@@ -91,7 +90,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1797442910]
-stream = ExtResource("11_q4jda")
 volume_db = -12.0
 autoplay = true
 bus = &"GameMusic"

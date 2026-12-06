@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dmfrubh3ixnhb"
-path="res://.godot/imported/walking_tile5.wav-e4b1e6cfd2b83984a961f82cebf48e65.sample"
+path="res://.godot/imported/step_tile5.wav-d99e02ae5db83ebd1c40ef1a60ca3a5a.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/player/steps/walking_tile5.wav"
-dest_files=["res://.godot/imported/walking_tile5.wav-e4b1e6cfd2b83984a961f82cebf48e65.sample"]
+source_file="res://assets/audio/sfx/player/steps/tile/step_tile5.wav"
+dest_files=["res://.godot/imported/step_tile5.wav-d99e02ae5db83ebd1c40ef1a60ca3a5a.sample"]
 
 [params]
 

@@ -1,7 +1,7 @@
 class_name ChaserBrain
 extends EnemyBrain
-## Rises from the ground and hunts the player, faster the further away they are.
-## Light blinds and slows it. Enough light sends it back underground for good.
+## Chases the player. It is faster the further away they are.
+## Light slows it and eventually fends it off.
 
 enum State { EMERGING, CHASING, BLINDED, DYING }
 
@@ -23,7 +23,7 @@ const TRANSITIONS: Dictionary = {
 @export var near_distance: float = 5.0
 @export var far_distance: float = 30.0
 @export var catch_distance: float = 1.2
-## Speed multiplier at level 20 (1.0 at level 0).
+## Speed multiplier at maximum level (1.0 at level 0).
 @export var max_level_speed_scale: float = 1.5
 
 @export_group("Light")
@@ -32,7 +32,7 @@ const TRANSITIONS: Dictionary = {
 ## Seconds of light needed to send it back underground.
 @export var exposure_to_die: float = 2.0
 ## Exposure lost per second while not lit. 0 = light damage is permanent.
-@export var exposure_recovery: float = 1.0
+@export var exposure_recovery: float = 0.5
 
 @export_group("Dying")
 @export var die_tween_settings: TweenSettings
@@ -77,7 +77,7 @@ func tick(delta: float) -> void:
 	match state.get_state():
 		State.CHASING:
 			_exposure = maxf(0.0, _exposure - exposure_recovery * delta)
-			_chase(1.0)
+			_chase()
 		State.BLINDED:
 			_exposure += delta
 			if _exposure >= exposure_to_die:
@@ -86,7 +86,7 @@ func tick(delta: float) -> void:
 			_chase(blinded_speed_scale)
 
 
-func _chase(speed_scale: float) -> void:
+func _chase(speed_scale: float = 1.0) -> void:
 	var distance := _body.global_position.distance_to(_core.player.global_position)
 	if distance <= catch_distance:
 		_core.catch_player()
@@ -124,7 +124,7 @@ func _enter(s: int) -> void:
 
 #region Tweening
 func emerge_scale_in() -> Tween:
-	_visual.scale = Vector3.ZERO
+	_visual.scale = Vector3(0.5, 0.0, 1.0)
 	_scale_tween = Shortcuts.recreate_tween(_scale_tween, self)
 	_scale_tween.tween_property(_visual, "scale", Vector3.ONE, emerge_tween_settings.time)\
 		.set_ease(emerge_tween_settings.ease).set_trans(emerge_tween_settings.trans)
@@ -134,7 +134,7 @@ func emerge_scale_in() -> Tween:
 func die_scale_out() -> Tween:
 	_visual.scale = Vector3.ONE
 	_scale_tween = Shortcuts.recreate_tween(_scale_tween, self)
-	_scale_tween.tween_property(_visual, "scale", Vector3.ZERO, die_tween_settings.time)\
+	_scale_tween.tween_property(_visual, "scale", Vector3(0.5, 0.0, 1.0), die_tween_settings.time)\
 		.set_ease(die_tween_settings.ease).set_trans(die_tween_settings.trans)
 	return _scale_tween
 #endregion

@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://qexl1lhkw2b6" path="res://nodes/game/page/page_manager/page_manager.gd" id="2_tdnbu"]
 [ext_resource type="Script" uid="uid://dtwx02bor58o1" path="res://nodes/game/enemy/enemy_director.gd" id="3_tdnbu"]
 [ext_resource type="PackedScene" uid="uid://c75lrvjg4mlu7" path="res://nodes/ui/page_collection_canvas/page_collection_canvas_layer.tscn" id="3_vuvf8"]
+[ext_resource type="Script" uid="uid://bflghxkc4qepl" path="res://nodes/game/audio/adaptive_music_player/adaptive_music_player.gd" id="5_dhjlv"]
+[ext_resource type="Resource" uid="uid://eqsmyw131og0" path="res://resources/custom/audio_data/music/neuralnetwork/ae_neuralnetwork.tres" id="6_rc05x"]
 
 [node name="Session" type="Node" unique_id=1543490130]
 script = ExtResource("1_rm6ir")
@@ -20,3 +22,9 @@ metadata/_custom_type_script = "uid://dtwx02bor58o1"
 [node name="InGameUI" type="Node" parent="." unique_id=1248173021]
 
 [node name="PageCollectionCanvasLayer" parent="InGameUI" unique_id=135339754 instance=ExtResource("3_vuvf8")]
+
+[node name="AdaptiveMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=750767113]
+script = ExtResource("5_dhjlv")
+event = ExtResource("6_rc05x")
+bars_per_section = 4
+metadata/_custom_type_script = "uid://bflghxkc4qepl"

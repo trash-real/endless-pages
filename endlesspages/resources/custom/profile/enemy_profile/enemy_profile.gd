@@ -6,7 +6,7 @@ enum EnemyType { WORLD, SCREEN, }
 
 @export var scene: PackedScene
 @export var type: EnemyType
-@export_range(0, 20) var level: int = 1
+@export_range(0, 20) var level: int = 0
 ## When this enemy spawns once it's active. Multiple rules combine.
 @export var spawn_rules: Array[SpawnRule] = []
 ## Spawn requests are ignored while this many are alive. 0 = no limit.

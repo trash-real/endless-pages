@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AudioEvent" format=3 uid="uid://eqsmyw131og0"]
+
+[ext_resource type="Script" uid="uid://dao4lv6yttocl" path="res://resources/custom/audio_data/audio_event.gd" id="1_vfise"]
+[ext_resource type="AudioStream" uid="uid://cfupo2qy4yilj" path="res://assets/audio/music/neuralnetwork/neuralnetwork_pad.ogg" id="2_cgaj6"]
+[ext_resource type="AudioStream" uid="uid://depngjrs2ysw8" path="res://assets/audio/music/neuralnetwork/neuralnetwork_drums.ogg" id="3_e7exg"]
+[ext_resource type="AudioStream" uid="uid://caynoxc81j8qi" path="res://assets/audio/music/neuralnetwork/neuralnetwork_synthbass.ogg" id="4_ntpg3"]
+[ext_resource type="AudioStream" uid="uid://bqd3b7ql3rkpo" path="res://assets/audio/music/neuralnetwork/neuralnetwork_rhodes.ogg" id="5_k0hhn"]
+[ext_resource type="AudioStream" uid="uid://cep26cxrbge7f" path="res://assets/audio/music/neuralnetwork/neuralnetwork_electricpiano.ogg" id="6_pwoqw"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_7x277"]
+stream_count = 5
+stream_0/stream = ExtResource("2_cgaj6")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("3_e7exg")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("4_ntpg3")
+stream_2/volume = 0.0
+stream_3/stream = ExtResource("5_k0hhn")
+stream_3/volume = 0.0
+stream_4/stream = ExtResource("6_pwoqw")
+stream_4/volume = 0.0
+
+[resource]
+script = ExtResource("1_vfise")
+stream = SubResource("AudioStreamSynchronized_7x277")
+volume_db = -12.0
+bus = &"GameMusic"
+metadata/_custom_type_script = "uid://dao4lv6yttocl"

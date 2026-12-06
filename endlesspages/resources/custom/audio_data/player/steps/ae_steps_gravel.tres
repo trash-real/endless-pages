@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AudioEvent" format=3 uid="uid://bv5la0myt1nn3"]
+
+[ext_resource type="Script" uid="uid://dao4lv6yttocl" path="res://resources/custom/audio_data/audio_event.gd" id="1_mwaf7"]
+[ext_resource type="AudioStream" uid="uid://bt12yrq6tvcvs" path="res://assets/audio/sfx/player/steps/gravel/step_gravel1.wav" id="2_mwaf7"]
+[ext_resource type="AudioStream" uid="uid://cl27onjhlrx4q" path="res://assets/audio/sfx/player/steps/gravel/step_gravel2.wav" id="3_hbvbw"]
+[ext_resource type="AudioStream" uid="uid://cwsxwb8f1ifvn" path="res://assets/audio/sfx/player/steps/gravel/step_gravel3.wav" id="4_pwhwm"]
+[ext_resource type="AudioStream" uid="uid://bc877mqpditq" path="res://assets/audio/sfx/player/steps/gravel/step_gravel4.wav" id="5_yxyku"]
+[ext_resource type="AudioStream" uid="uid://dxm7h6tdpm4wn" path="res://assets/audio/sfx/player/steps/gravel/step_gravel5.wav" id="6_n4l6x"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g3ni4"]
+random_pitch = 1.122462
+streams_count = 5
+stream_0/stream = ExtResource("2_mwaf7")
+stream_1/stream = ExtResource("3_hbvbw")
+stream_2/stream = ExtResource("4_pwhwm")
+stream_3/stream = ExtResource("5_yxyku")
+stream_4/stream = ExtResource("6_n4l6x")
+
+[resource]
+script = ExtResource("1_mwaf7")
+stream = SubResource("AudioStreamRandomizer_g3ni4")
+volume_db = -16.0
+metadata/_custom_type_script = "uid://dao4lv6yttocl"

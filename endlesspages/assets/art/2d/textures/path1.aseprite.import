@@ -2,13 +2,13 @@
 
 importer="aseprite_wizard.plugin.static-texture"
 type="PortableCompressedTexture2D"
-uid="uid://oma3aqhh4qor"
-path="res://.godot/imported/chaser_icon.aseprite-679241567e3b5f58e9321420dbbc1772.res"
+uid="uid://csj652qwux4yh"
+path="res://.godot/imported/path1.aseprite-21145d8a2a0ad196957252af525d34de.res"
 
 [deps]
 
-source_file="res://assets/art/icons/enemy/chaser_icon.aseprite"
-dest_files=["res://.godot/imported/chaser_icon.aseprite-679241567e3b5f58e9321420dbbc1772.res"]
+source_file="res://assets/art/2d/textures/path1.aseprite"
+dest_files=["res://.godot/imported/path1.aseprite-21145d8a2a0ad196957252af525d34de.res"]
 
 [params]
 

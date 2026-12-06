@@ -3,12 +3,12 @@
 importer="aseprite_wizard.plugin.static-texture"
 type="PortableCompressedTexture2D"
 uid="uid://d2hu5g8h4fg8n"
-path="res://.godot/imported/tile1.aseprite-c2de79a26051cc7d0dad91caa171ad90.res"
+path="res://.godot/imported/tile1.aseprite-b7c48cae79d523151b820c990eed49bf.res"
 
 [deps]
 
-source_file="res://assets/art/textures/tile1.aseprite"
-dest_files=["res://.godot/imported/tile1.aseprite-c2de79a26051cc7d0dad91caa171ad90.res"]
+source_file="res://assets/art/2d/textures/tile1.aseprite"
+dest_files=["res://.godot/imported/tile1.aseprite-b7c48cae79d523151b820c990eed49bf.res"]
 
 [params]
 

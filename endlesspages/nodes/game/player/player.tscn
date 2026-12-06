@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bofihe1krjy8i" path="res://nodes/game/player/player.gd" id="1_86jdl"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="1_xy23d"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="2_12ow2"]
-[ext_resource type="Texture2D" uid="uid://oma3aqhh4qor" path="res://assets/art/icons/enemy/chaser_icon.aseprite" id="2_bxokf"]
+[ext_resource type="Texture2D" uid="uid://oma3aqhh4qor" path="res://assets/art/2d/icons/enemy/chaser_icon.aseprite" id="2_bxokf"]
 [ext_resource type="Script" uid="uid://dfn22qoql1065" path="res://nodes/game/components/gravity_component.gd" id="4_86jdl"]
 [ext_resource type="Script" uid="uid://bmq1lwfn58w1p" path="res://nodes/game/player/player_components/movement/player_movement.gd" id="6_3fw2k"]
 [ext_resource type="Script" uid="uid://bnebmfopig042" path="res://nodes/game/player/player_components/interaction/player_interaction.gd" id="7_3qea4"]
@@ -185,8 +185,10 @@ _attract_node = NodePath("../RunOffset/Attraction")
 _camera = NodePath("../../CameraBase/CameraYaw/CameraPitch/CameraBobber/CameraTilt/PlayerCamera")
 metadata/_custom_type_script = "uid://dfmkrc7st8wck"
 
-[node name="PlayerFlashlightAttract" type="Node" parent="FlashlightBase" unique_id=780108641]
+[node name="PlayerFlashlightAttract" type="Node" parent="FlashlightBase" unique_id=780108641 node_paths=PackedStringArray("_origin")]
 script = ExtResource("15_s6ych")
+_release_angle_scale = 0.4
+_origin = NodePath("..")
 active_move_states = Array[int]([0, 1])
 metadata/_custom_type_script = "uid://cuo66dwxqn8u4"
 

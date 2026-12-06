@@ -41,7 +41,7 @@ func init() -> void:
 	
 	create_bind(_player.movement_state.changed, _on_player_movement_state_changed)
 	create_bind(_player.light_state.changed, _on_player_light_state_changed)
-	create_bind(_attract.interact_attractor_updated, _on_attract_interact_attractor_updated)
+	create_bind(_attract.attractor_updated, _on_attract_interact_attractor_updated)
 	
 	# HACK
 	_run_weight = 1.0

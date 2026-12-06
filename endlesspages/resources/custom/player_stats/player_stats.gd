@@ -17,8 +17,10 @@ extends Resource
 
 @export_group("Flashlight", "light_")
 ## Determines SpotLight3D's range value.[br]
-## Should also increase range at which monsters are repelled by the light.
 @export var light_range: float = 20.0
+## How far the flashlight can affect things (blinding enemies, locking on).
+## Separate from light_range so the beam can look longer.
+@export var light_effect_range: float = 8.0
 ## Determines SpotLight3D's energy value.[br]
 ## Could affect light sensitive characters, repelling them faster.
 @export var light_power: float = 10.0

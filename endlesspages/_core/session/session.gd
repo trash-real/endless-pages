@@ -3,6 +3,7 @@ extends Node
 ## One round of play, created by Game and freed when the round ends.
 
 signal round_cleared(pages_collected: int)
+signal player_caught(by: EnemyProfile)
 
 enum State {
 	BEGIN,
@@ -15,6 +16,7 @@ var _map_scene: PackedScene
 var _map: Map
 
 @onready var _page_manager: PageManager = $PageManager
+@onready var _enemy_director: EnemyDirector = $EnemyDirector
 @onready var _page_hud: PageCollectionCanvasLayer = $InGameUI/PageCollectionCanvasLayer
 
 
@@ -30,15 +32,19 @@ func _ready() -> void:
 
 	_page_manager.page_taken.connect(_on_page_taken)
 	_page_manager.setup(_map)
-	
 	_page_hud.set_required_pages(_run.pages_required())
 	
-	_map.spawn_player(_run.character_profile.stats)
+	var player := _map.spawn_player(_run.character_profile.stats)
+	_enemy_director.player_caught.connect(player_caught.emit)
+	_enemy_director.setup(_run.roster, _map, player)
 
 
 func _on_page_taken(page: Page) -> void:
 	var collected := _page_manager.get_total_collected()
 	_page_hud.show_page_collected(page, collected)
-	
+
 	if collected == _run.pages_required():
 		round_cleared.emit(collected)
+		return
+
+	_enemy_director.on_page_collected(collected)

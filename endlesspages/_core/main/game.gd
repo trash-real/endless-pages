@@ -20,6 +20,8 @@ const SESSION_SCENE: PackedScene = preload("res://_core/session/session.tscn")
 const MAP: PackedScene = preload("uid://cmfdtq1nrum3s")
 # TODO: get from saved character selection
 const CHARACTER: CharacterProfile = preload("uid://ce15tggqnm1nu")
+# TODO: get from roster selection
+const TEST_ROSTER: Array = [preload("uid://uigliihdxc7b")]  # eprofile_chaser
 
 var state: StateMachine = StateMachine.new(State.MENU, TRANSITIONS)
 
@@ -58,8 +60,12 @@ func _enter_state(s: int) -> void:
 		State.PLAYING:
 			_main_menu.close_current_menu()
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			
 			_run = Run.new()
 			_run.character_profile = CHARACTER.duplicate(true)
+			for profile: EnemyProfile in TEST_ROSTER:
+				_run.roster.append(profile.duplicate())
+			
 			_start_session()
 
 
@@ -76,6 +82,7 @@ func _start_session() -> void:
 	_session = SESSION_SCENE.instantiate() as Session
 	_session.setup(_run, MAP)
 	_session.round_cleared.connect(_on_round_cleared)
+	_session.player_caught.connect(_on_player_caught)
 	add_child(_session)
 
 
@@ -108,4 +115,9 @@ func _on_quit_requested() -> void:
 func _on_round_cleared(pages_collected: int) -> void:
 	_run.complete_round(pages_collected)
 	_next_round.call_deferred()
+
+
+func _on_player_caught(_by: EnemyProfile) -> void:
+	# TODO: jumpscare & death screen
+	state.request.call_deferred(State.MENU)
 #endregion

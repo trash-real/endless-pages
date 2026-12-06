@@ -2,13 +2,13 @@
 
 importer="aseprite_wizard.plugin.static-texture"
 type="PortableCompressedTexture2D"
-uid="uid://bp2mf3pvj3tys"
-path="res://.godot/imported/water2.aseprite-55296ae361cf7fffed6265216afff5d5.res"
+uid="uid://cqvu1o3hxdvs2"
+path="res://.godot/imported/bricks1.aseprite-8c71a1144aa1d35d0a451c42b8d9dff5.res"
 
 [deps]
 
-source_file="res://assets/art/textures/water2.aseprite"
-dest_files=["res://.godot/imported/water2.aseprite-55296ae361cf7fffed6265216afff5d5.res"]
+source_file="res://assets/art/2d/textures/bricks1.aseprite"
+dest_files=["res://.godot/imported/bricks1.aseprite-8c71a1144aa1d35d0a451c42b8d9dff5.res"]
 
 [params]
 

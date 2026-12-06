@@ -2,13 +2,13 @@
 
 importer="aseprite_wizard.plugin.static-texture"
 type="PortableCompressedTexture2D"
-uid="uid://csj652qwux4yh"
-path="res://.godot/imported/path1.aseprite-852f986e07672ae8e2f8cfe190153838.res"
+uid="uid://bp2mf3pvj3tys"
+path="res://.godot/imported/water2.aseprite-1c67f13f85a13c557d21deab30badd80.res"
 
 [deps]
 
-source_file="res://assets/art/textures/path1.aseprite"
-dest_files=["res://.godot/imported/path1.aseprite-852f986e07672ae8e2f8cfe190153838.res"]
+source_file="res://assets/art/2d/textures/water2.aseprite"
+dest_files=["res://.godot/imported/water2.aseprite-1c67f13f85a13c557d21deab30badd80.res"]
 
 [params]
 

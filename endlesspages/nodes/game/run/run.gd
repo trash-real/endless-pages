@@ -9,7 +9,11 @@ extends RefCounted
 const FIRST_ROUND_PAGES: int = 4
 const PAGES_ADDED_PER_ROUND: int = 1
 
+## Character chosen for this run. Duplicated at the start of the run so it can be edited.
 var character_profile: CharacterProfile
+## Enemies chosen for this run. EnemyProfiles are duplicated so levels can change mid-run.
+var roster: Array[EnemyProfile] = []
+
 ## The round being played. Starts at 1.
 var round_number: int = 1
 ## Pages collected in every round cleared so far.

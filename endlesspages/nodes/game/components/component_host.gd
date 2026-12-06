@@ -33,7 +33,7 @@ func _init(parent: Node) -> void:
 func setup() -> void:
 	for child in node.find_children("*", "Component", true, false):
 		var c := child as Component
-		if c == null:
+		if c == null or c.owner != node:
 			continue
 		_components.append(c)
 		_by_script[c.get_script()] = c
@@ -44,8 +44,13 @@ func setup() -> void:
 			return a.tick_priority < b.tick_priority
 	)
 	
+	var valid: Array[Component] = []
 	for c in _components:
-		c.setup(self)
+		if c.setup(self):
+			valid.append(c)
+		else:
+			_by_script.erase(c.get_script())
+	_components = valid
 
 
 ## Brings components online. Call after every state machine is connected.

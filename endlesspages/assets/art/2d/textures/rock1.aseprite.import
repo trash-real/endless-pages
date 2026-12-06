@@ -3,12 +3,12 @@
 importer="aseprite_wizard.plugin.static-texture"
 type="PortableCompressedTexture2D"
 uid="uid://obswuy44fbsy"
-path="res://.godot/imported/rock1.aseprite-fcb0c29dc3d375119510cfb98b31f591.res"
+path="res://.godot/imported/rock1.aseprite-420e5cec22355bd8bd8dc8c7b8e3d1a0.res"
 
 [deps]
 
-source_file="res://assets/art/textures/rock1.aseprite"
-dest_files=["res://.godot/imported/rock1.aseprite-fcb0c29dc3d375119510cfb98b31f591.res"]
+source_file="res://assets/art/2d/textures/rock1.aseprite"
+dest_files=["res://.godot/imported/rock1.aseprite-420e5cec22355bd8bd8dc8c7b8e3d1a0.res"]
 
 [params]
 

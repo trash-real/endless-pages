@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CharacterProfile" format=3 uid="uid://ce15tggqnm1nu"]
 
-[ext_resource type="Texture2D" uid="uid://oma3aqhh4qor" path="res://assets/art/icons/enemy/chaser_icon.aseprite" id="1_efxda"]
+[ext_resource type="Texture2D" uid="uid://oma3aqhh4qor" path="res://assets/art/2d/icons/enemy/chaser_icon.aseprite" id="1_efxda"]
 [ext_resource type="Script" uid="uid://di3lu8f7e2fsu" path="res://resources/custom/profile/character_profile/character_profile.gd" id="2_egefs"]
 [ext_resource type="Resource" uid="uid://b04tg5vcvrh24" path="res://resources/custom/player_stats/default_player_stats.tres" id="3_6rhnp"]
 

@@ -2,13 +2,13 @@
 
 importer="aseprite_wizard.plugin.static-texture"
 type="PortableCompressedTexture2D"
-uid="uid://ubbkca8a3ct0"
-path="res://.godot/imported/grass1.aseprite-3394fe3e5b2379cafcd03974c97866c4.res"
+uid="uid://bi2do7i2bdnh1"
+path="res://.godot/imported/chain_fence.aseprite-8cb0ede5e0883ff8c35414ee4e0f98f7.res"
 
 [deps]
 
-source_file="res://assets/art/textures/grass1.aseprite"
-dest_files=["res://.godot/imported/grass1.aseprite-3394fe3e5b2379cafcd03974c97866c4.res"]
+source_file="res://assets/art/2d/textures/chain_fence.aseprite"
+dest_files=["res://.godot/imported/chain_fence.aseprite-8cb0ede5e0883ff8c35414ee4e0f98f7.res"]
 
 [params]
 

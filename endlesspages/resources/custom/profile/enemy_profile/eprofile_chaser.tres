@@ -1,11 +1,22 @@
 [gd_resource type="Resource" script_class="EnemyProfile" format=3 uid="uid://uigliihdxc7b"]
 
-[ext_resource type="Texture2D" uid="uid://oma3aqhh4qor" path="res://assets/art/icons/enemy/chaser_icon.aseprite" id="1_ejakd"]
-[ext_resource type="Script" uid="uid://7wf0rk7m83iu" path="res://resources/custom/profile/enemy_profile/enemy_profile.gd" id="1_sep6i"]
+[ext_resource type="Texture2D" uid="uid://oma3aqhh4qor" path="res://assets/art/2d/icons/enemy/chaser_icon.aseprite" id="1_vjaxh"]
+[ext_resource type="Script" uid="uid://7wf0rk7m83iu" path="res://resources/custom/profile/enemy_profile/enemy_profile.gd" id="2_nhsxb"]
+[ext_resource type="PackedScene" uid="uid://rxpvfbvvhhdt" path="res://nodes/game/enemy/enemies/chaser/chaser.tscn" id="2_vjaxh"]
+[ext_resource type="Script" uid="uid://iww33ywaptfl" path="res://nodes/game/enemy/spawning/spawn_rule/spawn_rule.gd" id="3_grwur"]
+[ext_resource type="Script" uid="uid://bybbh5dbpslnw" path="res://nodes/game/enemy/spawning/spawn_rule/timer_spawn_rule/timer_spawn_rule.gd" id="4_vjaxh"]
+
+[sub_resource type="Resource" id="Resource_tk2p8"]
+script = ExtResource("4_vjaxh")
+interval = 20.0
+variance = 4.0
+metadata/_custom_type_script = "uid://bybbh5dbpslnw"
 
 [resource]
-script = ExtResource("1_sep6i")
+script = ExtResource("2_nhsxb")
+scene = ExtResource("2_vjaxh")
+spawn_rules = Array[ExtResource("3_grwur")]([SubResource("Resource_tk2p8")])
 name = "Chaser"
 description = "Chaser enemy."
-icon = ExtResource("1_ejakd")
+icon = ExtResource("1_vjaxh")
 metadata/_custom_type_script = "uid://7wf0rk7m83iu"

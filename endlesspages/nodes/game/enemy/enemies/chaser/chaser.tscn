@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://rxpvfbvvhhdt"]
+
+[ext_resource type="Script" uid="uid://dbnnbf2r3rxnc" path="res://nodes/game/enemy/enemy_core/enemy_core.gd" id="1_bsw5l"]
+[ext_resource type="Texture2D" uid="uid://oma3aqhh4qor" path="res://assets/art/2d/icons/enemy/chaser_icon.aseprite" id="1_dso85"]
+[ext_resource type="SpriteFrames" uid="uid://ce26xsc6ud6f8" path="res://assets/art/2d/enemies/chaser/chaser_1.aseprite" id="2_dhyga"]
+[ext_resource type="Script" uid="uid://c0oky3gy0l1n1" path="res://nodes/game/components/flashlight_attractor_component.gd" id="3_6pny4"]
+[ext_resource type="Script" uid="uid://7qe27ar5hag6" path="res://nodes/game/enemy/enemies/chaser/chaser_brain.gd" id="4_dhyga"]
+[ext_resource type="Script" uid="uid://bsjen32r0513b" path="res://nodes/game/enemy/enemy_components/controllers/nav_mover_3d/nav_mover_3d.gd" id="5_ededu"]
+[ext_resource type="Script" uid="uid://dqiid0ps7nvv6" path="res://resources/custom/tween_settings/tween_settings.gd" id="6_ededu"]
+[ext_resource type="Script" uid="uid://dfn22qoql1065" path="res://nodes/game/components/gravity_component.gd" id="6_jiboo"]
+[ext_resource type="AudioStream" uid="uid://diaqolfkkwxj2" path="res://assets/audio/ambient/enemies/chaser/chaser_ambient1.wav" id="7_6pny4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vtem6"]
+radius = 0.75
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bsw5l"]
+albedo_texture = ExtResource("1_dso85")
+texture_filter = 0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_bsw5l")
+radius = 0.75
+height = 3.0
+
+[sub_resource type="Resource" id="Resource_dhyga"]
+script = ExtResource("6_ededu")
+trans = 10
+metadata/_custom_type_script = "uid://dqiid0ps7nvv6"
+
+[sub_resource type="Resource" id="Resource_ededu"]
+script = ExtResource("6_ededu")
+ease = 0
+trans = 10
+metadata/_custom_type_script = "uid://dqiid0ps7nvv6"
+
+[node name="Chaser" type="CharacterBody3D" unique_id=826198317]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153182609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CapsuleShape3D_vtem6")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1152580205]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visual" unique_id=1908386548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="LightTarget" type="Marker3D" parent="Visual" unique_id=1238398441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Visual" unique_id=2033338695]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 1, 0, 2.4550192, 0)
+billboard = 2
+shaded = true
+texture_filter = 0
+sprite_frames = ExtResource("2_dhyga")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.38151193
+speed_scale = 0.8
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=804800493]
+
+[node name="EnemyCore" type="Node" parent="." unique_id=488739368]
+script = ExtResource("1_bsw5l")
+metadata/_custom_type_script = "uid://dbnnbf2r3rxnc"
+
+[node name="FlashlightAttractorComponent" type="Node" parent="." unique_id=75097790 node_paths=PackedStringArray("target")]
+script = ExtResource("3_6pny4")
+target = NodePath("../Visual/LightTarget")
+attract_when_lit = true
+metadata/_custom_type_script = "uid://c0oky3gy0l1n1"
+
+[node name="ChaserBrain" type="Node" parent="." unique_id=1638224325 node_paths=PackedStringArray("_attractor", "_visual", "_sprite")]
+script = ExtResource("4_dhyga")
+emerge_tween_settings = SubResource("Resource_dhyga")
+die_tween_settings = SubResource("Resource_ededu")
+_attractor = NodePath("../FlashlightAttractorComponent")
+_visual = NodePath("../Visual")
+_sprite = NodePath("../Visual/AnimatedSprite3D")
+metadata/_custom_type_script = "uid://7qe27ar5hag6"
+
+[node name="NavMover3D" type="Node" parent="." unique_id=2106603792 node_paths=PackedStringArray("agent")]
+script = ExtResource("5_ededu")
+agent = NodePath("../NavigationAgent3D")
+tick_priority = 10
+metadata/_custom_type_script = "uid://bsjen32r0513b"
+
+[node name="GravityComponent" type="Node" parent="." unique_id=395827641]
+script = ExtResource("6_jiboo")
+tick_priority = 20
+metadata/_custom_type_script = "uid://dfn22qoql1065"
+
+[node name="Ambient" type="AudioStreamPlayer3D" parent="." unique_id=1700720906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+stream = ExtResource("7_6pny4")
+autoplay = true
+max_distance = 20.0

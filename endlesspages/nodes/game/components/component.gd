@@ -8,22 +8,30 @@ extends Node
 ## Lower value = tick sooner.
 @export var tick_priority: int = 0
 
+## Allows the component to be switched on/off at runtime.[br]
+## Untick this in the inspector to have it start off. Mainly used for enemies.
+@export var wanted: bool = true
 var enabled: bool = false
 
 var _host: ComponentHost
 var _binds: Array[Binding] = []
 
 
+func _validate() -> bool:
+	return true
+
+
 ## [color=red][b]DO NOT OVERRIDE![/b][/color][br][br]
 ## Handles caching [ComponentHost] and setting process mode to false (handled by host).
-func setup(c_host: ComponentHost) -> void:
+func setup(c_host: ComponentHost) -> bool:
 	_host = c_host
-	
-	# Host decides tick order instead
 	set_process(false)
 	set_physics_process(false)
-	
+	if not _validate():
+		push_error("%s rejected host %s" % [name, c_host.node.name])
+		return false
 	init()
+	return true
 
 
 ## Decides whether this component should run.
@@ -69,12 +77,19 @@ func _disconnect_signals() -> void:
 			bind.sig.disconnect(bind.handler)
 
 
+func set_wanted(value: bool) -> void:
+	if wanted == value:
+		return
+	wanted = value
+	refresh()
+
+
 ## Override in subclasses that have their own state machine logic to decide this.[br][br]
 ## Call super() and then check the state machine.
 ## [codeblock]
 ## return super() and state_machine.is_active()
 func _is_active() -> bool:
-	return _host.running
+	return _host.running and wanted
 
 
 ## Override in subclasses.[br]

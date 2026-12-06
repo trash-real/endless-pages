@@ -5,12 +5,11 @@ extends Component
 var _target: CharacterBody3D
 
 
+func _validate() -> bool:
+	return _host.node is CharacterBody3D
+
+
 func init() -> void:
-	if _host.node is not CharacterBody3D:
-		push_error("GravityComponent must be assigned to CharacterBody3D!")
-		queue_free()
-		return
-	
 	_target = _host.node
 
 
